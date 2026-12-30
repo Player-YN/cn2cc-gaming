@@ -1,0 +1,7 @@
+import { launch } from './browser.mjs';
+const b = await launch();
+const r = await b.ev(`(() => { window.__hold = 1; UI.scr = 'help'; const C = {}, w = (n, f) => function (...a) { const t = performance.now(), r = f.apply(this, a); (C[n] || (C[n] = [0, 0]))[0] += performance.now() - t; C[n][1]++; return r; };
+ rasterize = w('1 画人合计', rasterize); hum = w('1a 曲面与头', hum); resolve3 = w('1b 收尾', resolve3); finishPix = w('2 补光染色', finishPix); castShadow = w('3 影子', castShadow); liveSprite = w('0 单人合计', liveSprite); drawChains = w('4 飘带', drawChains); drawBg = w('5 背景', drawBg); drawTrail = w('6 刀光', drawTrail); drawFx = w('7 特效', drawFx); renderWorld = w('8 世界合计', renderWorld); renderGame = w('9 总计', renderGame);
+ newGame({ seed: 4, diff: 1, world: 'school', players: [{ char: 'lie', bot: 1 }, { char: 'man', bot: 1 }] }); G.fade = null; G.talk = []; const L = ['thug', 'broom', 'chalk', 'fat', 'ninja', 'archer', 'monk', 'shield', 'thief', 'gen']; for (let i = 0; i < 10; i++) { const e = spawn(L[i], 1, 200 + i * 30, 20 + (i * 17) % 70, { entered: true }); e.hp = e.maxhp = 99999; } G.slots.forEach(s => { byId(s.eid).hp = byId(s.eid).maxhp = 99999; });
+ for (let i = 0; i < 220; i++) { tick([0, 0]); stepFx(); if (i === 20) for (const k in C) delete C[k]; mx.setTransform(S, 0, 0, S, 0, 0); renderGame(); mx.getImageData(0, 0, 1, 1); } return Object.keys(C).sort().map(k => k + '  每帧 ' + (C[k][0] / 200).toFixed(2) + 'ms  次数 ' + (C[k][1] / 200).toFixed(1)).join('\\n'); })()`);
+console.log(r); await b.close(); process.exit(0);

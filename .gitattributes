@@ -1,0 +1,4 @@
+# 换行符固定成 LF：联机时用代码原文比对版本，被改成 CRLF 就会连不上
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

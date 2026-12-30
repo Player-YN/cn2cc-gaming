@@ -1,0 +1,14 @@
+{
+  "name": "to-be-continued",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // 网址。以后加新游戏不用再开子域名，在这个网址下面加一个目录就行
+  "routes": [{ "pattern": "games.cn2cc.com", "custom_domain": true }],
+  // 网页文件：免费、不限流量，不经过代码
+  "assets": { "directory": "./public/" },
+  // 联机房间
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}
